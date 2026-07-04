@@ -1,6 +1,6 @@
 {
   "name": "react-seamless-marquee",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A seamless, accessible React marquee with RTL support, dynamic content measurement, and reduced-motion fallback",
   "license": "MIT",
   "author": {
