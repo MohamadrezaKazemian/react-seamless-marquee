@@ -4,6 +4,9 @@ A seamless, accessible React marquee component with RTL support, dynamic content
 
 Built for real-world use cases like overflowing quiz options, ticker text, and Persian/Arabic content.
 
+[![npm version](https://img.shields.io/npm/v/react-seamless-marquee.svg)](https://www.npmjs.com/package/react-seamless-marquee)
+[![GitHub](https://img.shields.io/github/stars/MohamadrezaKazemian/react-seamless-marquee?style=social)](https://github.com/MohamadrezaKazemian/react-seamless-marquee)
+
 ## Features
 
 - **Seamless infinite loop** — dynamically repeats content to fill any container width with no visible gaps

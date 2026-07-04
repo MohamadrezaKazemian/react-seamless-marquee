@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "A seamless, accessible React marquee with RTL support, dynamic content measurement, and reduced-motion fallback",
   "license": "MIT",
-  "author": "mohkeys",
+  "author": {
+    "name": "mohkeys",
+    "url": "https://github.com/MohamadrezaKazemian"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
