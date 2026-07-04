@@ -1,0 +1,61 @@
+{
+  "name": "react-seamless-marquee",
+  "version": "1.0.0",
+  "description": "A seamless, accessible React marquee with RTL support, dynamic content measurement, and reduced-motion fallback",
+  "license": "MIT",
+  "author": "mohkeys",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "react",
+    "marquee",
+    "scrolling",
+    "rtl",
+    "accessibility",
+    "infinite-scroll",
+    "text-overflow"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohkeys/react-seamless-marquee"
+  }
+}
