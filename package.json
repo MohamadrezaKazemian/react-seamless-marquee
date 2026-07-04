@@ -56,6 +56,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mohkeys/react-seamless-marquee"
+    "url": "git+https://github.com/MohamadrezaKazemian/react-seamless-marquee.git"
+  },
+  "homepage": "https://github.com/MohamadrezaKazemian/react-seamless-marquee#readme",
+  "bugs": {
+    "url": "https://github.com/MohamadrezaKazemian/react-seamless-marquee/issues"
   }
 }
