@@ -2,6 +2,14 @@
   position: relative;
   overflow: hidden;
   width: 100%;
+  min-width: 0;
+}
+
+.rsm-static {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rsm-viewport {

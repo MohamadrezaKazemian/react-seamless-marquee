@@ -28,6 +28,8 @@ export interface MarqueeProps {
   fadeEdges?: boolean;
   /** Set dir="rtl" on each item for right-to-left text. Default: false */
   rtl?: boolean;
+  /** Only animate when content overflows the container. Default: true */
+  playOnlyWhenOverflow?: boolean;
   /** Accessible label for screen readers */
   ariaLabel?: string;
   className?: string;
@@ -43,6 +45,7 @@ export function Marquee({
   gap = 48,
   fadeEdges = true,
   rtl = false,
+  playOnlyWhenOverflow = true,
   ariaLabel,
   className = '',
   style,
@@ -54,6 +57,7 @@ export function Marquee({
 
   const [repeatCount, setRepeatCount] = useState(2);
   const [distance, setDistance] = useState(0);
+  const [isOverflowing, setIsOverflowing] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
   const [isClickPaused, setIsClickPaused] = useState(false);
   const [ready, setReady] = useState(false);
@@ -63,17 +67,22 @@ export function Marquee({
     const measureEl = measureRef.current;
     if (!container || !measureEl) return;
 
-    const containerWidth = container.offsetWidth;
-    const itemWidth = measureEl.offsetWidth;
+    const containerWidth = container.clientWidth;
+    const itemWidth = measureEl.scrollWidth;
     if (itemWidth === 0) return;
 
-    const unit = itemWidth + gap;
-    const copiesNeeded = Math.max(2, Math.ceil((containerWidth * 2) / unit));
+    const overflowing = itemWidth > containerWidth;
+    setIsOverflowing(overflowing);
 
-    setRepeatCount(copiesNeeded);
-    setDistance(copiesNeeded * unit);
+    if (!playOnlyWhenOverflow || overflowing) {
+      const unit = itemWidth + gap;
+      const copiesNeeded = Math.max(2, Math.ceil((containerWidth * 2) / unit));
+      setRepeatCount(copiesNeeded);
+      setDistance(copiesNeeded * unit);
+    }
+
     setReady(true);
-  }, [gap]);
+  }, [gap, playOnlyWhenOverflow]);
 
   useIsomorphicLayoutEffect(() => {
     measure();
@@ -83,12 +92,15 @@ export function Marquee({
     if (measureRef.current) ro.observe(measureRef.current);
 
     window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+
     return () => {
       ro.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [measure]);
+  }, [measure, children]);
 
+  const shouldAnimate = !playOnlyWhenOverflow || isOverflowing;
   const duration = distance / speed;
   const playState =
     (pauseOnHover && isHovering) || (pauseOnClick && isClickPaused)
@@ -112,22 +124,30 @@ export function Marquee({
       onMouseEnter={() => pauseOnHover && setIsHovering(true)}
       onMouseLeave={() => pauseOnHover && setIsHovering(false)}
       onClick={() => pauseOnClick && setIsClickPaused((p) => !p)}
-      role="marquee"
-      aria-label={ariaLabel}
+      role={shouldAnimate ? 'marquee' : undefined}
+      aria-label={shouldAnimate ? ariaLabel : undefined}
     >
-      <span className="rsm-sr-only">
-        {typeof children === 'string' ? children : ariaLabel}
-      </span>
+      {shouldAnimate ? (
+        <>
+          <span className="rsm-sr-only">
+            {typeof children === 'string' ? children : ariaLabel}
+          </span>
 
-      <div className={`rsm-viewport${fadeEdges ? ' rsm-fade' : ''}`}>
-        <div className="rsm-track" aria-hidden="true" style={trackStyle}>
-          {Array.from({ length: repeatCount * 2 }).map((_, i) => (
-            <span className="rsm-item" dir={rtl ? 'rtl' : undefined} key={i}>
-              {children}
-            </span>
-          ))}
-        </div>
-      </div>
+          <div className={`rsm-viewport${fadeEdges ? ' rsm-fade' : ''}`}>
+            <div className="rsm-track" aria-hidden="true" style={trackStyle}>
+              {Array.from({ length: repeatCount * 2 }).map((_, i) => (
+                <span className="rsm-item" dir={rtl ? 'rtl' : undefined} key={i}>
+                  {children}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <span className="rsm-static" dir={rtl ? 'rtl' : undefined}>
+          {children}
+        </span>
+      )}
 
       <span
         ref={measureRef}

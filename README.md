@@ -29,7 +29,7 @@ import { Marquee } from 'react-seamless-marquee';
 
 function App() {
   return (
-    <Marquee rtl speed={80} pauseOnHover ariaLabel="Breaking news">
+    <Marquee rtl speed={80} pauseOnHover playOnlyWhenOverflow={false} ariaLabel="Breaking news">
       Breaking news headline goes here
     </Marquee>
   );
@@ -60,6 +60,7 @@ The package ships with `"use client"` — import it directly in client component
 | `gap` | `number` | `48` | Gap between repeated items (px) |
 | `fadeEdges` | `boolean` | `true` | Fade edges with gradient mask |
 | `rtl` | `boolean` | `false` | Set `dir="rtl"` on each item |
+| `playOnlyWhenOverflow` | `boolean` | `true` | Only animate when content is wider than the container |
 | `ariaLabel` | `string` | — | Accessible label |
 | `className` | `string` | `''` | Extra class on root element |
 | `style` | `CSSProperties` | — | Inline styles on root element |
